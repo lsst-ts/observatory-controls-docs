@@ -100,7 +100,7 @@ We already know most of the libraries needed to run the script from the notebook
 Next we want to create a class to host the SAL Script.
 All SAL Scripts must subclass `salobj.BaseScript`_ and they must also implement a couple of abstract methods.
 
-.. _salobj.BaseScript: https://ts-salobj.lsst.io/py-api/lsst.ts.salobj.BaseScript.html#lsst.ts.salobj.BaseScript
+.. _salobj.BaseScript: https://ts-salobj.lsst.io/api/lsst.ts.salobj.BaseScript.html
 
 The skeleton of the SAL Script will look like the following:
 
@@ -482,7 +482,7 @@ By inspecting the :ref:`example notebook <example-notebook-writing-a-sal-script>
   If you are interested in seeing how this can be accomplished see the :ref:`self consistent schema <Self-Consistent-Schema>` page.
 
 
-.. _RotType: https://ts-observatory-control.lsst.io/py-api/lsst.ts.observatory.control.RotType.html#rottype
+.. _RotType: https://ts-observatory-control.lsst.io/api/lsst.ts.observatory.control.RotType.html#rottype
 
 Finally, we can also specify which configuration parameters **must** be specified in any configuration.
 That is done using the ``required`` keyword on the top level.
