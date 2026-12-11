@@ -414,4 +414,4 @@ These are:
       - [GIS, ENABLED]
     mute_alarms: false
 
-Finally, when everything is ready, brace for the alers and enable the Watcher.
+Finally, when everything is ready, brace for the alerts and enable the Watcher.
