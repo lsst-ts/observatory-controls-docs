@@ -394,6 +394,7 @@ These are:
       - [ESS:126, ENABLED]
       - [ESS:127, ENABLED]
       - [ESS:129, ENABLED]
+      - [ESS:132, ENABLED]
       - [ESS:201, ENABLED]
       - [ESS:202, ENABLED]
       - [ESS:204, ENABLED]
