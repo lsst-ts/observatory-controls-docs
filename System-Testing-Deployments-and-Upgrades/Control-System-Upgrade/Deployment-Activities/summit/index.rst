@@ -20,32 +20,37 @@ Resources
 Bare Metal Machines
 -------------------
 
-* T&S CSCs: tel-hw1.cp.lsst.org, azar03.cp.lsst.org
-* Auxtel illumination control machine: auxtel-ill-control.cp.lsst.org
+* Observatory environment/Generic Cameras: azar03.cp.lsst.org
 * LOVE: love01.cp.lsst.org (This is one currently offline).
-* ATCamera (Tony Johnson): auxtel-mcm.cp.lsst.org
-* CCCamera(Tony Johnson): comcam-mcm.cp.lsst.org
-* MTCamera (Tony Johnson): lsstcam-mcm.cp.lsst.org
-* M1M3 Support cRIO (Petr Kubánek): m1m3-crio-ss.cp.lsst.org
-* M1M3 VMS cRIO (Petr Kubánek): m1m3-crio-vms.cp.lsst.org
-* M2 VMS cRIO (Petr Kubánek): m2-crio-vms01.cp.lsst.org
-* Camera Rotator VMS (Petr Kubánek): rot-crio-vms.cp.lsst.org
-* M1M3 TS cRIO (Petr Kubánek):m1m3-crio-ts.cp.lsst.org
-* VMS Data Logger: vms-data.cp.lsst.org
+* ESS Controllers:
+    * ESS:106 (M2 Mirror): m2-ess01.cp.lsst.org
+    * ESS:111 (Camera Inlet Humidity) Controller RPi: camera-ess01.cp.lsst.org
+    * ESS:112 (M2 Humidity) Controller RPi: m2-ess02.cp.lsst.org
+    * ESS:113 (M1M3 Humidity) Controller RPi: m1m3-ess01.cp.lsst.org
+    * ESS:121 (Camera Hexapod/Rotator) Controller RPi (Wouter van Reeven): hexrot-ess01.cp.lsst.org
+    * ESS:122 (M2 Hexapod) Controller RPi (Wouter van Reeven): m2hex-ess01.cp.lsst.org
+    * ESS:201 (Auxtel Misc) Controller RPi (Wouter van Reeven): auxtel-ess01.cp.lsst.org
+    * ESS:204 (Auxtel Windsonic) Controller RPi (Wouter van Reeven): auxtel-ess02.cp.lsst.org
+    * ESS:307 (DIMM): dimm.cp.lsst.org
+    * ESS:308 (Auxtel Lightning) Controller RPi (Wouter van Reeven): auxtel-lightning01.cp.lsst.org
+    * ESS:404 (Laser Enclosure): laser-rpi.cp.lsst.org
+    * ESS:127 (MTDome Sensirion 1): mtdome-ess09.cp.lsst.org
+    * ESS:128 (MTDome Sensirion 2): mtdome-ess-particle01.cp.lsst.org
+    * ESS:129 (MTDome Sensirion 3): mtdome-ess-particle02.cp.lsst.org
+* Camera Bridges:
+    * ATCamera (Tony Johnson): auxtel-mcm.cp.lsst.org
+    * CCCamera(Tony Johnson): comcam-mcm.cp.lsst.org (currently not in use)
+    * MTCamera (Tony Johnson): lsstcam-mcm.cp.lsst.org
+* cRIOs:
+    * M1M3 Support cRIO (Petr Kubánek): m1m3-crio-ss.cp.lsst.org
+    * M1M3 VMS cRIO (Petr Kubánek): m1m3-crio-vms.cp.lsst.org
+    * M2 VMS cRIO (Petr Kubánek): m2-crio-vms01.cp.lsst.org
+    * Camera Rotator VMS (Petr Kubánek): rot-crio-vms.cp.lsst.org
+    * M1M3 TS cRIO (Petr Kubánek):m1m3-crio-ts.cp.lsst.org
 * Flat FiberSpectrograph Red: flat-fiberspecred.cp.lsst.org
 * Flat FiberSpectrograph Blue: flat-fiberspecblue.cp.lsst.org
-* ESS:106 (M2 Mirror): m2-ess01.cp.lsst.org
-* ESS:111 (Camera Inlet Humidity) Controller RPi: camera-ess01.cp.lsst.org
-* ESS:112 (M2 Humidity) Controller RPi: m2-ess02.cp.lsst.org
-* ESS:113 (M1M3 Humidity) Controller RPi: m1m3-ess01.cp.lsst.org
-* ESS:121 (Camera Hexapod/Rotator) Controller RPi (Wouter van Reeven): hexrot-ess01.cp.lsst.org
-* ESS:122 (M2 Hexapod) Controller RPi (Wouter van Reeven): m2hex-ess01.cp.lsst.org
-* ESS:201 (Auxtel Misc) Controller RPi (Wouter van Reeven): auxtel-ess01.cp.lsst.org
-* ESS:204 (Auxtel Windsonic) Controller RPi (Wouter van Reeven): auxtel-ess02.cp.lsst.org
-* ESS:307 (DIMM): dimm.cp.lsst.org
-* ESS:308 (Auxtel Lightning) Controller RPi (Wouter van Reeven): auxtel-lightning01.cp.lsst.org
-* ESS:404 (Laser Enclosure): laser-rpi.cp.lsst.org
-
+* Auxtel illumination control machine: auxtel-ill-control.cp.lsst.org
+    
 .. _Deployment-Activities-Summit-LOVE-Summary:
 
 LOVE Summary View
@@ -79,7 +84,7 @@ Shutdown Camera Services
 Shutdown bare metal LOVE
 ------------------------
 
-This needs to be done from ``love01.cp.lsst.org`` as ``dco`` user::
+(Currently not in use) This needs to be done from ``love01.cp.lsst.org`` as ``dco`` user::
 
     sudo -iu dco
     ./shutdown_love
@@ -143,10 +148,6 @@ Shutdown T&S Bare Metal Services
     sudo -iu dco
     ./shutdown_fiberspec
 
-.. M2 Control:
-.. * ssh to that machine.
-.. * *ps wuax | grep splice*
-.. * *sudo kill <PID>* on any processes turned up by the previous command.
 
 .. _Deployment-Activities-Summit-Kubernetes:
 
@@ -392,24 +393,25 @@ These are:
       - [ESS:125, ENABLED]
       - [ESS:126, ENABLED]
       - [ESS:127, ENABLED]
-      - [ESS:128, ENABLED]
       - [ESS:129, ENABLED]
+      - [ESS:132, ENABLED]
       - [ESS:201, ENABLED]
       - [ESS:202, ENABLED]
       - [ESS:204, ENABLED]
       - [ESS:301, ENABLED]
       - [ESS:302, ENABLED]
-      - [ESS:303, ENABLED]
-      - [ESS:304, ENABLED]
       - [ESS:305, ENABLED]
       - [ESS:306, ENABLED]
-      - [ESS:308, ENABLED]
+      - [ESS:309, ENABLED]
+      - [ESS:310, ENABLED]
+      - [ESS:311, ENABLED]      
       - [ESS:404, ENABLED]
       - [ESS:405, ENABLED]
       - [ESS:441, ENABLED]
       - [ESS:442, ENABLED]
       - [ESS:443, ENABLED]
       - [EAS, ENABLED]
-      - [DREAM, ENABLED]
       - [GIS, ENABLED]
-      - [Watcher, ENABLED]
+    mute_alarms: false
+
+Finally, when everything is ready, brace for the alerts and enable the Watcher.

@@ -19,9 +19,9 @@ Auxiliary Telescope and take a sequence of images at each position.
 
 We will use functionality from the two main observatory control classes
 for the Auxiliary Telescope;
-`ATCS <https://ts-observatory-control.lsst.io/py-api/lsst.ts.observatory.control.auxtel.ATCS.html#lsst.ts.observatory.control.auxtel.ATCS>`__
+`ATCS <https://ts-observatory-control.lsst.io/user-guide/auxtel/atcs-user-guide.html>`__
 and
-`LATISS <https://ts-observatory-control.lsst.io/py-api/lsst.ts.observatory.control.auxtel.LATISS.html#lsst.ts.observatory.control.auxtel.LATISS>`__.
+`LATISS <https://ts-observatory-control.lsst.io/user-guide/auxtel/latiss-user-guide.html>`__.
 More information about these can be found in the `ts_observatory_control
 user
 guide <https://ts-observatory-control.lsst.io/user-guide/user-guide.html>`__.
@@ -128,7 +128,7 @@ it enough to get confortable with parameterizing it and so on.
 The idea is to develop a procedure that will do the following:
 
 1. Slew to a target that is defined by a name that can be `resolved by
-   simbad <http://simbad.u-strasbg.fr/simbad/sim-fid>`__, and a `rotator
+   simbad <http://simbad.harvard.edu/simbad/sim-fid>`__, and a `rotator
    setup <https://ts-observatory-control.lsst.io/user-guide/tcs-user-guide-generic.html#rotator-position-and-sky-position-angle>`__.
 
 2. Given a pre-defined grid of x/y offsets from the original position;
