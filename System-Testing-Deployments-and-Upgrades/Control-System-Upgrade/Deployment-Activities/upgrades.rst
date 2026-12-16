@@ -220,17 +220,15 @@ Before you begin
       .. important::
 
          Before a full upgrade or OS/K8s maintenance, coordinate with the
-         hardware teams: M2 must be in closed-loop control, ``MTM1M3TS`` must
-         remain ``ENABLED``, and ``MTM1M3`` must remain ``DISABLED``.
+         hardware teams: M2 must be in closed-loop control and ``MTM1M3`` must be lowered.
 
       .. rubric:: Full upgrade
 
       #. :ref:`Shut down the control system
          <Control-System-Upgrade-Deployment-Activities-Shutdown>` in LOVE by
-         running ``system_wide_shutdown.py`` from a ScriptQueue, using the
-         documented Summit exclusions for ``MTM1M3`` and ``MTM1M3TS``. Bring
+         running ``system_wide_shutdown.py`` from a ScriptQueue. Bring
          the Watcher down first and ScriptQueues down last. Verify CSC states
-         and VM heartbeats in LOVE and Chronograf.
+         and VM heartbeats in LOVE and Chronograf. VMSs do not report state and FiberSpectrographs come back up on their own. These are known issues.
       #. :ref:`Stop the ATCamera and MTCamera bridges
          <Deployment-Activities-Summit-Camera-Shutdown>`. :ref:`Stop additional
          Summit bare-metal T&S services <Deployment-Activities-Summit-TandS-BM-Shutdown>`
@@ -283,8 +281,8 @@ Before you begin
       .. rubric:: OS/K8s maintenance
 
       #. :ref:`Bring down the control system as for a full upgrade
-         <Control-System-Upgrade-Deployment-Activities-OS-K8s>`, preserving the
-         M2 and M1M3 states above. Do not shut down Summit ESS controllers for
+         <Control-System-Upgrade-Deployment-Activities-OS-K8s>`. 
+         Do not shut down Summit ESS controllers for
          routine OS/K8s work.
       #. From ``k8s-admin``, run ``./cleanup_all`` and then
          ``./shutdown_kafka``. Monitor the shutdown, notify IT, and wait for

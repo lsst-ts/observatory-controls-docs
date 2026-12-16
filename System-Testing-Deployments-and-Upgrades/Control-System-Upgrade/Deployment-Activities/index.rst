@@ -15,13 +15,9 @@ You will need access to a number of resources (:ref:`Summit <Deployment-Activiti
 
 .. important::
 
-   If deploying the upgrade to the Summit, before shutting down the Control System, make sure that M2 is switched to closed loop control from the EUI. You should ask for help with this in ``#summit-simonyitel`` and/or ``#summit-control-room`` beforehand.
+   If deploying the upgrade to the Summit, before shutting down the Control System, make sure that M2 is switched to closed loop control from the EUI. 
    In the case of an OS/k8s upgrade, ensure that the M2 CSC is back into ``ENABLED`` state before rebooting the Hexrot VM (where the EUI for M2 runs), otherwise it will go out of closed loop again.
-
-.. important::
-
-   If deploying the upgrade to the Summit, keep MTM1M3TS in ENABLED state and MTM1M3 in DISABLED state. This will be fixed at some point.
-   The same goes for OS/k8s upgrades.
+   For both Cycle upgrades and OS/k8s updates, ensure that M1M3 is lowered. You should confirm with ``@os-day-shift`` in ``#summit-simonyitel`` and/or ``#summit-control-room`` beforehand.
 
 .. _Control-System-Upgrade-Deployment-Activities-Shutdown:
 
@@ -35,12 +31,11 @@ You will need access to a number of resources (:ref:`Summit <Deployment-Activiti
    - [ScriptQueue:3, OFFLINE]
    - [ScriptQueue:2, OFFLINE]
    - [ScriptQueue:1, OFFLINE]
-   ignore: #only if deploying to Summit
-      - MTM1M3
-      - MTM1M3TS
    mute_alarms: false
 
 * The VMSs do not report ``OFFLINE``. To check that they are indeed ``OFFLINE`` check for heartbeats using Chronograf.
+
+* The FiberSpectrographs (Summit only) will come back up on their own, this is a known issue.
 
 * An overall status view is available from LOVE in the Summary state view (:ref:`Summit <Deployment-Activities-Summit-LOVE-Summary>`, :ref:`TTS <Deployment-Activities-TTS-LOVE-Summary>`, :ref:`BTS <Deployment-Activities-BTS-LOVE-Summary>`).
 
@@ -160,18 +155,25 @@ Deploying an Incremental Upgrade
 The process is similar to that of deploying a full upgrade, but with some key differences:
 
 #. Send only relevant CSCs to ``OFFLINE``.
+   
    * Remember to send the Watcher to ``OFFLINE`` state first.
+   
    * Use the ``set_summary_state.py`` script in LOVE to send the affected components to ``OFFLINE``.
+   
    * The ScriptQueues should also be sent to ``OFFLINE``, as they too need to be updated to be able to interact with the interface.
 
 #. Clean up the jobs for the relevant components only.
+   
    * For CSCs, this can be done by logging into ``ArgoCD``, finding the job and deleting it.
+   
    * Alternatively, and more conviniently, it can be achieved through ``kubectl``. Be sure to point to the correct cluster (:ref:`Summit <Deployment-Activities-Summit-Kubernetes>`, :ref:`BTS <Deployment-Activities-BTS-Kubernetes>`,  :ref:`TTS <Deployment-Activities-TTS-Kubernetes>` )::
          
       kubectl delete job -n <namespace> -l csc-class=<csc-class>
 
 #. Deploy the Upgrade
+   
    * Update the necessary configurations.
+   
    * Sync the ScriptQueues and any other CSCs that need to be updated.
 
 #. For test stands, minimal testing is required. See further information in (:ref:`Control-System-Upgrade-Deployment-Activities-Minimal-Testing`)
@@ -185,13 +187,17 @@ Whenever IT performs an OS/K8s upgrade, the Control System needs to be brought d
 They can take care of the shutdown themselves, but they may need support. 
 
 #. When bringing the Control System down:
-   * Once again, make sure that M2 is in closed loop control.
-   * M1M3TS should be left ``ENABLED``. M1M3 should be in ``DISABLED``. Use the ``ignore`` flag in ``system_wide_shutdown`` to achieve this.
+   
+   * Once again, make sure that M2 is in closed loop control. Remind DevOps that they should NOT reboot the Hexrot VM until M2 is back into ``ENABLED`` state.
+   * Make Sure M1M3 is lowered.
+   * Remind DevOps that they SHOULD NOT reboot the HVAC machine unless given the green light by the System owners.
+   * Remember to update the `Checklist <https://rubinobs.atlassian.net/wiki/spaces/LSSTCOM/pages/1031045220/Summit+OS+Upgrade+Checklist>`_.` 
    * It is not necessary to bring down the ESS controllers at the Summit, as these are not updated.
 
 #. It is extremely important that the Kafka brokers are shut down gracefully, otherwise the startup of the system later can take an excruciatingly long time.
+   
    * Clean up the stopped jobs and check the overall consumer lag before bringing the brokers down, as detailed above.
-   * Follow the instructions for a clean shutdown detailed in the `Sasquatch documentation <https://sasquatch.lsst.io/admin/kafka-shutdown.html>`_.
+   * Follow the instructions for a clean shutdown detailed in the `Sasquatch documentation <https://sasquatch.lsst.io/admin/kafka-shutdown.html>`_. Alternatively use the k8s-admin script ``./shutdown_kafka``.
    * Monitor the broker logs closely to ensure their shutdown is gracefully completed.
    * Stop the telegraf connectors by scaling them to 0 replicas.
 
