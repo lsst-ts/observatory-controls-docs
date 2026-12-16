@@ -119,7 +119,6 @@ Build Artifacts
 
 There are four major build artifacts produced from TSSW code; RPMs, Conda packages and Docker images, plus the Java JARs produced for the Camera Team.
 The XML interface definition files are built into IDL, C++, Python, Java and LabVIEW libraries that are stored as `RPMs <https://www.redhat.com/sysadmin/how-manage-packages>`_ in a yum repository on the Nexus server.
-Additionally, RubinObs has chosen the `Vortex OpenSplice <https://www.adlinktech.com/en/vortex-opensplice-data-distribution-service>`_ implementation of DDS, and a customized version is built into an RPM and stored in a private yum repository on the Nexus server.
 
 The CSCs and various support libraries are built into `Conda <https://docs.conda.io/en/latest/>`_ packages.
 These packages are currently stored in the `Anaconda Cloud <https://anaconda.org/>`_ service.
